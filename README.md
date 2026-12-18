@@ -27,7 +27,7 @@ The page uses locally hosted DM Sans under the SIL Open Font License. Its glass 
 
 ## Motion
 
-The hero settles into place with a single reflection across the laptop. Sections animate on first entry. Hovering over a project tilts only its preview. Supported browsers animate the native project disclosures.
+The hero settles into place with a single reflection across the laptop. Scroll progress, laptop movement, project image depth, card entrances and the education timeline follow the scroll position in both directions. Browsers without scroll timelines use one-time entry animations. Hovering over a project tilts only its preview. Supported browsers animate the native project disclosures.
 
 The original dot and trailing ring return in violet for fine mouse pointers from 768px. The dot stays at the click position and the ring expands over controls. Keyboard input, reduced motion, forced colors and touch restore the native pointer. No animation library or idle rendering loop is required.
 
@@ -37,6 +37,7 @@ The original dot and trailing ring return in violet for fine mouse pointers from
 - Use Tab and Shift+Tab to inspect focus. Escape closes the mobile menu. Enter and Space toggle project details.
 - Check the email copy confirmation on HTTPS or localhost. With JavaScript disabled the email link and navigation remain available.
 - Run axe on the default page, open menu and expanded projects. Check contrast against rendered pixels wherever gradients prevent automated evaluation.
+- Scroll down and reverse direction. Check the progress line, project images and timeline, then jump to a section with the keyboard.
 - Test reduced motion and forced colors. Repeat Lighthouse on mobile and desktop.
 
 ## Run locally

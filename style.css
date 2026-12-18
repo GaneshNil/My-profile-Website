@@ -457,3 +457,93 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
     transform: translate(calc(12px * var(--mx, 0)), calc(12px * var(--my, 0))) rotate(calc(22deg * var(--mx, 0)));
   }
 }
+
+/* Native timelines run in both directions. Keep transforms separate from mouse tilt. */
+@keyframes read-page {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes lift-laptop {
+  to { translate: 0 -12%; rotate: -4deg; scale: .94; }
+}
+@keyframes enter-panel {
+  from { translate: 0 var(--lift, 42px); scale: .965; }
+  to { translate: 0 0; scale: 1; }
+}
+@keyframes pan-preview {
+  from { scale: 1.12; translate: 0 -5%; }
+  50% { scale: 1; translate: 0 0; }
+  to { scale: 1.12; translate: 0 5%; }
+}
+@keyframes trace-line {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0px cover 20vh) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 11;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-strong), #7a46cd, #97408d);
+      transform-origin: left;
+      pointer-events: none;
+      animation: read-page linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .laptop {
+      animation: lift-laptop linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 65vh;
+    }
+
+    main .glass:not(:focus-within, :target) {
+      animation: enter-panel cubic-bezier(.18,.7,.28,1) both;
+      animation-timeline: view(block 0px);
+      animation-range: cover 0px cover min(26vh, 230px);
+    }
+    .section-heading {
+      --lift: 20px;
+      animation: enter-panel ease-out both;
+      animation-timeline: view(block 0px);
+      animation-range: cover 0px cover 14vh;
+    }
+    .project-visual { view-timeline: --preview block; view-timeline-inset: 0; }
+    .project-visual img {
+      animation: pan-preview linear both;
+      animation-timeline: --preview;
+    }
+    .timeline {
+      position: relative;
+      view-timeline: --education block;
+      view-timeline-inset: 0;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: 10px auto 0 -1px;
+      width: 2px;
+      background: linear-gradient(var(--accent), #9468ca);
+      transform-origin: top;
+      animation: trace-line linear both;
+      animation-timeline: --education;
+      animation-range: cover 12vh cover calc(12vh + 100% - 100vh);
+    }
+    .timeline li {
+      animation: enter-panel ease-out both;
+      animation-timeline: view(block 0px);
+      animation-range: cover 0px cover 14vh;
+      --lift: 14px;
+    }
+
+    @media (min-width: 741px) {
+      .projects-grid .project-card:nth-child(even),
+      .skills-grid .skill:nth-child(3n+2) { --lift: 65px; }
+      .skills-grid .skill:nth-child(3n) { --lift: 88px; }
+    }
+  }
+}

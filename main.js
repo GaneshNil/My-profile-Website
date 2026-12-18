@@ -68,8 +68,10 @@
     });
   }
 
-  // Content stays visible if the observer never runs or the user jumps to an anchor.
-  if ("IntersectionObserver" in window) {
+  // Use one-time reveals only where native scroll timelines are unavailable.
+  const scrollTimelines = CSS.supports("animation-timeline: view()") &&
+    CSS.supports("animation-range: cover 0px cover 20vh");
+  if (!scrollTimelines && "IntersectionObserver" in window) {
     const reveal = new IntersectionObserver(entries => {
       let index = 0;
       for (const { target, isIntersecting } of entries) {
