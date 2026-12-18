@@ -11,16 +11,27 @@ A responsive static portfolio for a second-year Computer Engineering student at 
 | Galaxy Mobile Gallery | Web Developer / AI-assisted development | [Live website](https://galaxymobilegallery.xyz/) |
 | AGRO VISIONS | Team member / Full-stack development | [Live website](https://agrovisions.vercel.app/) · [Source](https://github.com/GaneshNil/SIH_26132) |
 | Vaishnavi Alankar | Frontend Developer / AI-assisted development | [Live website](https://vaishnavi-alankar.vercel.app/) · [Source](https://github.com/GaneshNil/My-first-website-Vaishnavi-Alankar) |
-| Student Record Management | Python Developer | [Source](https://github.com/GaneshNil/Student_Record_Management_System_Using_Excel_Files) |
+| Student Record Management System Using Excel Files | Python Developer | [Source](https://github.com/GaneshNil/Student_Record_Management_System_Using_Excel_Files) |
 
-## Design and implementation
+## Design system
 
-- Pastel lavender, powder blue, blush pink and frosted white, sampled from the supplied color reference.
-- Layered translucent cards, reflective edges and subtle background blur inspired by the supplied liquid-glass reference.
-- CSS-only ambient background; no WebGL renderer, custom cursor, external JavaScript or animation libraries.
-- Responsive navigation, semantic HTML, keyboard-visible focus, native expandable project details and reduced-motion support.
-- Existing project screenshots, SEO metadata, canonical URL, JSON-LD, robots.txt and sitemap.
-- Resume-aligned project roles, skills and academic dates, plus the supplied UNLOX Generative AI certification (24 Oct 2026).
+| CSS tokens | Values | Purpose |
+| --- | --- | --- |
+| `--lavender`, `--blue`, `--pink`, `--lilac` | #BD9EFF, #B3D1FB, #F8CCEF, #C6C3F5 | Background gradients |
+| `--frost` | #F8F9FF | Opaque fallback for glass panels |
+| `--ink`, `--body`, `--muted` | #242037, #403951, #514B63 | Headings, paragraphs and secondary text |
+| `--accent`, `--accent-strong` | #6541AF, #533496 | Highlights and links |
+| `--radius`, `--gap` | 28px (23px on small screens), 16–26px | Panel corners and spacing |
+
+The page uses locally hosted DM Sans under the SIL Open Font License. Its glass panels combine a translucent gradient with white edge highlights, inset shadows and 16px backdrop blur. The sticky header has higher opacity so links remain legible over project images. Project details use native HTML disclosures with an almost opaque reading surface. The hero illustration and existing project images use responsive WebP sources.
+
+## Regression checks
+
+- Check the navigation and project details at 320, 390, 768, 1024, 1440 and 1920 CSS pixels.
+- Use Tab and Shift+Tab to inspect focus. Escape closes the mobile menu. Enter and Space toggle project details.
+- Check the email copy confirmation on HTTPS or localhost. With JavaScript disabled the email link and navigation remain available.
+- Run axe on the default page, open menu and expanded projects. Check contrast against rendered pixels wherever gradients prevent automated evaluation.
+- Test reduced motion and forced colors. Repeat Lighthouse on mobile and desktop.
 
 ## Run locally
 
