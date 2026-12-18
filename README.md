@@ -25,6 +25,12 @@ A responsive static portfolio for a second-year Computer Engineering student at 
 
 The page uses locally hosted DM Sans under the SIL Open Font License. Its glass panels combine a translucent gradient with white edge highlights, inset shadows and 16px backdrop blur. The sticky header has higher opacity so links remain legible over project images. Project details use native HTML disclosures with an almost opaque reading surface. The hero illustration and existing project images use responsive WebP sources.
 
+## Motion
+
+The hero settles into place with a single reflection across the laptop. Sections animate on first entry. Hovering over a project tilts only its preview. Supported browsers animate the native project disclosures.
+
+The original dot and trailing ring return in violet for fine mouse pointers from 768px. The dot stays at the click position and the ring expands over controls. Keyboard input, reduced motion, forced colors and touch restore the native pointer. No animation library or idle rendering loop is required.
+
 ## Regression checks
 
 - Check the navigation and project details at 320, 390, 768, 1024, 1440 and 1920 CSS pixels.

@@ -27,6 +27,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-follower" aria-hidden="true"></div>
   <div class="page-backdrop" aria-hidden="true"></div>
   <div class="portfolio-shell">
     <header class="glass bar">
@@ -56,7 +58,10 @@
           </div>
         </div>
         <div class="art" aria-hidden="true">
-          <img src="assets/laptop.webp" srcset="assets/laptop-small.webp 680w, assets/laptop.webp 1152w" sizes="(max-width: 740px) min(76vw, 320px), min(40vw, 518px)" width="1152" height="854" alt="" fetchpriority="high">
+          <div class="laptop">
+            <img src="assets/laptop.webp" srcset="assets/laptop-small.webp 680w, assets/laptop.webp 1152w" sizes="(max-width: 740px) min(76vw, 320px), min(40vw, 518px)" width="1152" height="854" alt="" fetchpriority="high">
+            <span class="screen-glint"></span>
+          </div>
         </div>
       </section>
       <section id="projects" aria-labelledby="projects-title">

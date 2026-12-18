@@ -67,4 +67,77 @@
       }
     });
   }
+
+  // Content stays visible if the observer never runs or the user jumps to an anchor.
+  if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => {
+      let index = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        target.style.setProperty("--delay", Math.min(index++, 2) * 75 + "ms");
+        target.classList.add("arrived");
+      }
+    });
+    document.querySelectorAll(".section-heading, main .glass, .timeline li")
+      .forEach(item => reveal.observe(item));
+  }
+
+  const mouseMotion = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  const root = document.documentElement;
+  const dot = document.getElementById("custom-cursor");
+  const ring = document.getElementById("custom-cursor-follower");
+  let surface;
+  let frame;
+
+  function resetSurface() {
+    if (!surface) return;
+    surface.style.removeProperty("--mx");
+    surface.style.removeProperty("--my");
+    surface = null;
+  }
+
+  function resetPointer() {
+    cancelAnimationFrame(frame);
+    root.classList.remove("custom-pointer");
+    resetSurface();
+  }
+
+  function trackSurface(x, y) {
+    // Measure the stationary container so the transformed child cannot feed back.
+    const rect = surface.getBoundingClientRect();
+    surface.style.setProperty("--mx", ((x - rect.left) / rect.width - .5).toFixed(3));
+    surface.style.setProperty("--my", ((y - rect.top) / rect.height - .5).toFixed(3));
+  }
+
+  document.addEventListener("pointermove", event => {
+    if (!mouseMotion.matches || event.pointerType !== "mouse") {
+      resetPointer();
+      return;
+    }
+    const {clientX: x, clientY: y, target} = event;
+    const position = `translate3d(${x}px, ${y}px, 0)`;
+    dot.style.transform = ring.style.transform = position;
+    root.classList.add("custom-pointer");
+    const next = target.closest("#home, .project-card, .skill");
+    if (next !== surface) resetSurface();
+    surface = next;
+    cancelAnimationFrame(frame);
+    if (surface) frame = requestAnimationFrame(() => trackSurface(x, y));
+  }, {passive: true});
+
+  mouseMotion.addEventListener("change", () => {
+    if (!mouseMotion.matches) resetPointer();
+  });
+  window.addEventListener("scroll", () => {
+    if (surface && !surface.matches(":hover")) {
+      cancelAnimationFrame(frame);
+      resetSurface();
+    }
+  }, {passive: true});
+  document.addEventListener("pointerleave", resetPointer);
+  document.addEventListener("pointercancel", resetPointer);
+  document.addEventListener("keydown", resetPointer);
+  document.addEventListener("visibilitychange", resetPointer);
+  window.addEventListener("blur", resetPointer);
 })();

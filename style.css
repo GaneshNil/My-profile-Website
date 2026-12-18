@@ -315,3 +315,145 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
   .glass,.circle,.button { border-color: ButtonText; }
   .navigation a[aria-current] { outline: 1px solid; }
 }
+
+/* Motion follows the same light across the laptop screen, buttons and previews. */
+@keyframes arrive {
+  from { transform: translateY(var(--rise, 22px)); }
+}
+@keyframes settle {
+  from { transform: translateY(32px) rotate(-5deg) scale(.94); }
+  65% { transform: translateY(-7px) rotate(1deg); }
+  to { transform: none; }
+}
+@keyframes wave {
+  18%, 54% { transform: rotate(22deg); }
+  36%, 72% { transform: rotate(-9deg); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(.48) rotate(35deg); }
+  68% { transform: scale(1.35) rotate(90deg); }
+}
+@keyframes polish {
+  from { transform: translateX(-125%) skewX(-24deg); }
+  to { transform: translateX(125%) skewX(-24deg); }
+}
+@keyframes underline {
+  from { transform: scaleX(.15); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+  .hero-copy > *, .arrived, .toggle[aria-expanded=true] + nav {
+    animation: arrive .64s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .intro span { transform-origin: 75% 78%; animation: wave 1.1s .35s ease-in-out; }
+  .intro span:hover { animation: wave .85s ease-in-out; }
+  h1 { --delay: 55ms; --rise: 32px; }
+  .identity { --delay: 115ms; }
+  .hero-description { --delay: 175ms; }
+  .hero-actions { --delay: 225ms; }
+  .hero-actions:focus-within, .arrived:focus-within, .arrived:target { animation: none; }
+  .art { animation: settle 1.15s cubic-bezier(.22,.75,.25,1); }
+  .art::before { animation: twinkle 1.2s .55s ease-in-out 2; }
+  .art::after { animation: twinkle 1.35s .9s ease-in-out 2; }
+  .laptop { position: relative; }
+  .screen-glint {
+    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(37% 4%, 87% 13%, 78% 63%, 27% 50%);
+  }
+  .screen-glint::after, .button.primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 28%, #fff7 47%, #fff1 53%, #fff5 57%, transparent 68%);
+    transform: translateX(-125%) skewX(-24deg);
+  }
+  .screen-glint::after { animation: polish 1.45s .35s ease-in-out; }
+  .button.primary { position: relative; overflow: hidden; }
+  .button.primary::before { opacity: .3; }
+  .button.primary:is(:hover, :focus-visible)::before { animation: polish .72s ease-out; }
+  .navigation a[aria-current]::after { animation: underline .4s var(--ease-out); }
+  .button .icon, .project-link .icon, .text-link .icon, .circle .icon, summary::after {
+    transition: transform .34s var(--ease-out);
+  }
+  :is(.button, .project-link, .text-link):hover .arrow { transform: translate(2px,-2px); }
+  .button:hover .down { transform: translateY(3px); }
+  .circle:hover .icon { transform: scale(1.12); }
+  .toggle[aria-expanded=true] + nav { --rise: -9px; animation-duration: .28s; }
+  .timeline li { --rise: 12px; }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .case-study { interpolate-size: allow-keywords; }
+    .case-study::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height .38s var(--ease-out), content-visibility .38s allow-discrete;
+    }
+    .case-study[open]::details-content { height: auto; }
+  }
+}
+
+/* The dot is the exact click position. Only the outside ring trails. */
+#custom-cursor, #custom-cursor-follower { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .custom-pointer, .custom-pointer :is(button, summary, a) { cursor: none; }
+  .custom-pointer :is(#custom-cursor, #custom-cursor-follower) {
+    display: block;
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 101;
+    pointer-events: none;
+  }
+  #custom-cursor-follower { transition: transform .18s cubic-bezier(.2,.65,.35,1); }
+  #custom-cursor::before, #custom-cursor-follower::before {
+    content: "";
+    display: block;
+    border-radius: 50%;
+    translate: -50% -50%;
+    transition: scale .23s var(--ease-out), background-color .2s;
+  }
+  #custom-cursor::before {
+    width: 9px;
+    height: 9px;
+    background: var(--accent-strong);
+    box-shadow: 0 0 0 1.5px white, 0 1px 6px #30146877;
+  }
+  #custom-cursor-follower::before {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 0 1px #ffffffc9, inset 0 0 0 1px #ffffff96;
+  }
+  body:has(:is(a, button, summary):hover) #custom-cursor::before { scale: .65; }
+  body:has(:is(a, button, summary):hover) #custom-cursor-follower::before { scale: 1.4; background: #8054e51a; }
+  .custom-pointer body:active #custom-cursor-follower::before { scale: .72; }
+
+  .laptop, .project-visual, .skill .icon {
+    transition: transform .48s var(--ease-out);
+  }
+  .laptop {
+    transform: translate(calc(16px * var(--mx, 0)), calc(18px * var(--my, 0)));
+  }
+  .project-visual {
+    position: relative;
+    transform: perspective(1050px) rotateX(calc(-9deg * var(--my, 0))) rotateY(calc(9deg * var(--mx, 0)));
+  }
+  .project-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 20%, #ffffff50 48%, transparent 66%);
+    transform: translateX(calc(115% * var(--mx, 0)));
+    opacity: 0;
+    transition: opacity .32s, transform .4s var(--ease-out);
+  }
+  .project-card:hover .project-visual::after { opacity: 1; }
+  .skill .icon {
+    transform: translate(calc(12px * var(--mx, 0)), calc(12px * var(--my, 0))) rotate(calc(22deg * var(--mx, 0)));
+  }
+}
