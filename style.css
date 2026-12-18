@@ -238,6 +238,65 @@ h2 { font-size: clamp(1.75rem,3vw,2.45rem); letter-spacing: -.055em; font-weight
 }
 .disclosure-icon::after { transform: rotate(90deg); }
 .case-study[open] .disclosure-icon::after { transform: rotate(0); }
+
+/* The two-column tablet layout can be narrower than a phone card. */
+#project-agro .case-study { container-type: inline-size; }
+.case-study .console {
+  justify-content: flex-start;
+  min-height: 57px;
+  gap: 19px;
+  padding: 9px 18px;
+  background: radial-gradient(ellipse at 90% 150%, #664f9f, transparent 60%),
+              linear-gradient(116deg, #211e3d, #34285c);
+  box-shadow: inset 0 2px 3px #fbf4ff40, 0 5px 12px #391a662b;
+  color: #faf6ff;
+}
+.console::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 30px;
+  border-radius: 50%;
+  background: #ff99be;
+  box-shadow: 15px 0 #ffdb9a, 30px 0 #91edd5;
+}
+.console code { font: 600 1.0625rem monospace; letter-spacing: -.025em; }
+.console code::after { content: ""; border-left: 2px solid; margin-left: 5px; }
+.console code span:first-child { color: #c7bdff; }
+.console b { color: #91eddb; }
+.console code span:last-child { color: #ffcf98; }
+details:not([open]) .console .collapse, details[open] .console .expand { display: none; }
+
+.folder { flex: none; width: 34px; height: 34px; margin-left: auto; overflow: visible; }
+.folder > * { transform-origin: 50% 90%; transition: transform .38s ease, opacity .2s; }
+.console:hover .stack { transform: translateY(-3px); }
+[open] .folder .stack { opacity: 0; transform: scaleY(.3); }
+.folder-back, .folder-front { opacity: 0; transform: scaleY(.25); }
+.sheet { opacity: 0; transform: translateY(9px) scaleY(.65); }
+[open] .folder-back { opacity: 1; transform: scaleY(1); }
+[open] .folder-front {
+  opacity: 1;
+  transform: skewX(-12deg) scaleY(.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [open] .folder-front { animation: unfold .48s ease-out; }
+}
+@keyframes unfold {
+  from { transform: scaleY(.25); }
+  45% { transform: scaleY(1); }
+  to { transform: skewX(-12deg) scaleY(.65); }
+}
+[open] .sheet { opacity: 1; transform: translateY(-3px); transition-delay: .1s; }
+@container (max-width: 360px) {
+  .case-study .console { gap: 10px; padding-inline: 12px; }
+  .console code { font-size: .875rem; }
+  .folder { width: 26px; }
+}
+@media (forced-colors: active) {
+  .console::before, .folder { display: none; }
+}
+
 .detail-content { display: grid; gap: 10px; padding: 18px; margin-top: 10px; background: #faf9fff0; border-radius: 16px; }
 .detail-content h4 { color: var(--ink); margin-top: 5px; }
 .project-links { display: flex; gap: 8px 22px; flex-wrap: wrap; }
