@@ -221,6 +221,13 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
 .skill h4 { font-size: 1.2rem; margin: 10px 0 8px; }
 #exploring { margin-top: var(--gap); }
 #exploring strong { color: var(--accent-strong); }
+/* Keep timeline text in the normal paint layer during long anchor jumps.
+   Only the decorative line tracks scrolling. */
+.education-layout .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(135deg, #ffffffcd, #f8f9ffa8);
+}
 .timeline { list-style: none; padding-left: 1rem; border-left: 1px solid #b99adc; }
 .timeline li { position: relative; padding: 0 4px 16px 9px; }
 .timeline li:last-child { padding-bottom: 0; }
@@ -387,7 +394,6 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
   .button:hover .down { transform: translateY(3px); }
   .circle:hover .icon { transform: scale(1.12); }
   .toggle[aria-expanded=true] + nav { --rise: -9px; animation-duration: .28s; }
-  .timeline li { --rise: 12px; }
 
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .case-study { interpolate-size: allow-keywords; }
@@ -504,12 +510,12 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
       animation-range: 0px 65vh;
     }
 
-    main .glass:not(:focus-within, :target) {
+    main section:not(#education) .glass:not(:focus-within, :target) {
       animation: enter-panel cubic-bezier(.18,.7,.28,1) both;
       animation-timeline: view(block 0px);
       animation-range: cover 0px cover min(26vh, 230px);
     }
-    .section-heading {
+    section:not(#education) .section-heading {
       --lift: 20px;
       animation: enter-panel ease-out both;
       animation-timeline: view(block 0px);
@@ -535,12 +541,6 @@ details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
       animation: trace-line linear both;
       animation-timeline: --education;
       animation-range: cover 12vh cover calc(12vh + 100% - 100vh);
-    }
-    .timeline li {
-      animation: enter-panel ease-out both;
-      animation-timeline: view(block 0px);
-      animation-range: cover 0px cover 14vh;
-      --lift: 14px;
     }
 
     @media (min-width: 741px) {

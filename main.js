@@ -81,7 +81,7 @@
         target.classList.add("arrived");
       }
     });
-    document.querySelectorAll(".section-heading, main .glass, .timeline li")
+    document.querySelectorAll("section:not(#education) :is(.section-heading, .glass)")
       .forEach(item => reveal.observe(item));
   }
 

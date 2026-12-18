@@ -38,6 +38,7 @@ The original dot and trailing ring return in violet for fine mouse pointers from
 - Check the email copy confirmation on HTTPS or localhost. With JavaScript disabled the email link and navigation remain available.
 - Run axe on the default page, open menu and expanded projects. Check contrast against rendered pixels wherever gradients prevent automated evaluation.
 - Scroll down and reverse direction. Check the progress line, project images and timeline, then jump to a section with the keyboard.
+- At 610px wide, jump from Home to Education using the menu. Visually verify all three education entries and three certifications. DOM visibility alone can miss a painting failure.
 - Test reduced motion and forced colors. Repeat Lighthouse on mobile and desktop.
 
 ## Run locally
