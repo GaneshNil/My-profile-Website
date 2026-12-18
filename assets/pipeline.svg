@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 854">
+  <title>pipeline.py — Ganesh Nil, AI × DevOps</title>
+  <defs>
+    <linearGradient id="editor" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#433474"/>
+      <stop offset=".5" stop-color="#241f49"/>
+      <stop offset="1" stop-color="#252d58"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffe2ff"/>
+      <stop offset=".55" stop-color="#b8afff"/>
+      <stop offset="1" stop-color="#b8edff"/>
+    </linearGradient>
+    <path id="panel" d="M441 41 L963 109 Q995 113 986 145 L893 507 Q886 536 858 531 L338 433 Q311 428 319 399 L410 64 Q417 38 441 41Z"/>
+    <clipPath id="bounds"><use href="#panel"/></clipPath>
+  </defs>
+  <use href="#panel" fill="url(#editor)" stroke="url(#edge)" stroke-width="4"/>
+  <g clip-path="url(#bounds)">
+    <path fill="#ffffff13" d="M391 21L1010 92 984 187 381 105Z"/>
+    <path stroke="#ffffff44" stroke-width="2" d="M381 105L984 187"/>
+    <!-- The text shares the slope of the laptop's glass bezel. -->
+    <g transform="matrix(1 .15 -.26 1 416 39)">
+      <circle cx="42" cy="35" r="10" fill="#ff98b9"/>
+      <circle cx="73" cy="35" r="10" fill="#ffda91"/>
+      <circle cx="104" cy="35" r="10" fill="#88e7d0"/>
+      <text font-family="monospace" fill="#edeaff" font-size="31" font-weight="600" x="280" y="44" text-anchor="middle">pipeline.py</text>
+      <path fill="#98f6dc" d="M516 15l28 16-28 16z"/>
+    </g>
+  </g>
+</svg>

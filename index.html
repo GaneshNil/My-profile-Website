@@ -27,6 +27,16 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <dialog closedby="any" id="pipeline" aria-labelledby="pipeline-title">
+    <form method="dialog">
+      <h2 id="pipeline-title">pipeline.py</h2>
+      <button class="circle" aria-label="Close Python preview" autofocus>×</button>
+    </form>
+    <h3>Output</h3>
+    <pre>Ship Text
+Ship Vision
+Ship Voice</pre>
+  </dialog>
   <div id="custom-cursor" aria-hidden="true"></div>
   <div id="custom-cursor-follower" aria-hidden="true"></div>
   <div class="page-backdrop" aria-hidden="true"></div>
@@ -57,9 +67,19 @@
             <a class="circle" aria-label="Email Ganesh" href="mailto:ganeshneel278@gmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></a>
           </div>
         </div>
-        <div class="art" aria-hidden="true">
+        <div class="art">
           <div class="laptop">
             <img src="assets/laptop.webp" srcset="assets/laptop-small.webp 680w, assets/laptop.webp 1152w" sizes="(max-width: 740px) min(76vw, 320px), min(40vw, 518px)" width="1152" height="854" alt="" fetchpriority="high">
+            <img class="editor" src="assets/pipeline.svg" alt="" width="1152" height="854">
+            <div class="screen">
+              <code class="python"><span>name = <b>"Ganesh Nil"</b></span>
+<span class="comment"># AI × DevOps</span>
+<span><i>for</i> ai <i>in</i> (<b>"Text"</b>,</span>
+<span>           <b>"Vision"</b>,</span>
+<span>           <b>"Voice"</b>):</span>
+<span>    <em>print</em>(<b>"Ship"</b>, ai)</span></code>
+              <button id="show-python" aria-label="Open pipeline.py and view its output" aria-haspopup="dialog" hidden></button>
+            </div>
             <span class="screen-glint"></span>
           </div>
         </div>

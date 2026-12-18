@@ -85,6 +85,19 @@
       .forEach(item => reveal.observe(item));
   }
 
+  const pipeline = document.getElementById("pipeline");
+  const preview = document.getElementById("show-python");
+  if (pipeline.showModal) {
+    const code = document.querySelector(".screen code");
+    pipeline.querySelector("form").after(code.cloneNode(true));
+    code.setAttribute("aria-hidden", "true");
+    preview.hidden = false;
+    preview.addEventListener("click", () => {
+      resetPointer();
+      pipeline.showModal();
+    });
+  }
+
   const mouseMotion = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
   const root = document.documentElement;
   const dot = document.getElementById("custom-cursor");
@@ -113,7 +126,7 @@
   }
 
   document.addEventListener("pointermove", event => {
-    if (!mouseMotion.matches || event.pointerType !== "mouse") {
+    if (pipeline.open || !mouseMotion.matches || event.pointerType !== "mouse") {
       resetPointer();
       return;
     }
