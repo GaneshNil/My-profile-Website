@@ -201,48 +201,14 @@ h2 { font-size: clamp(1.75rem,3vw,2.45rem); letter-spacing: -.055em; font-weight
 .project-description,.text-card p,.plain-list,.detail-content,.contact-card p { color: var(--body); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 3px; }
 .tags li,.tags span { background: #ffffffae; border: 1px solid #fff; color: #473660; font-size: .825rem; font-weight: 650; border-radius: 10px; padding: 4px 9px; }
-.case-study { margin-top: 7px; }
-.case-study summary {
+/* The two-column tablet layout can be narrower than a phone card. */
+.case-study { margin-top: 7px; container-type: inline-size; }
+.console::-webkit-details-marker { display: none; }
+.console {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 9px 11px 9px 17px;
   border-radius: 16px;
   border: 1px solid #ffffffef;
-  background: linear-gradient(110deg, #ffffff8c, #e2d5ff91), #e4dbff;
-  box-shadow: inset 0 1px 2px white, 0 3px 9px #53349612;
-  font-weight: 700;
-  color: var(--accent-strong);
-  transition: background-color .2s;
-}
-.case-study summary::-webkit-details-marker { display: none; }
-.case-study summary:hover, .case-study[open] summary { background-color: #cabbfb; }
-.disclosure-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #754bc6, var(--accent-strong));
-  color: white;
-  box-shadow: inset 0 1px 2px #ffffff78, 0 2px 5px #53349633;
-}
-.disclosure-icon::before, .disclosure-icon::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: 14px;
-  border-top: 2px solid;
-}
-.disclosure-icon::after { transform: rotate(90deg); }
-.case-study[open] .disclosure-icon::after { transform: rotate(0); }
-
-/* The two-column tablet layout can be narrower than a phone card. */
-#project-agro .case-study { container-type: inline-size; }
-.case-study .console {
-  justify-content: flex-start;
   min-height: 57px;
   gap: 19px;
   padding: 9px 18px;
@@ -289,7 +255,7 @@ details:not([open]) .console .collapse, details[open] .console .expand { display
 }
 [open] .sheet { opacity: 1; transform: translateY(-3px); transition-delay: .1s; }
 @container (max-width: 360px) {
-  .case-study .console { gap: 10px; padding-inline: 12px; }
+  .console { gap: 10px; padding-inline: 12px; }
   .console code { font-size: .875rem; }
   .folder { width: 26px; }
 }
@@ -414,7 +380,6 @@ details:not([open]) .console .collapse, details[open] .console .expand { display
 @media(forced-colors: active) {
   .page-backdrop { display: none; }
   .glass,.circle,.button,.case-study summary { border-color: ButtonText; }
-  .disclosure-icon { border: 1px solid ButtonText; color: ButtonText; }
   .navigation a[aria-current] { outline: 1px solid; }
 }
 
@@ -479,7 +444,7 @@ details:not([open]) .console .collapse, details[open] .console .expand { display
   .button.primary::before { opacity: .3; }
   .button.primary:is(:hover, :focus-visible)::before { animation: polish .72s ease-out; }
   .navigation a[aria-current]::after { animation: underline .4s var(--ease-out); }
-  .button .icon, .project-link .icon, .text-link .icon, .circle .icon, .disclosure-icon::after {
+  .button .icon, .project-link .icon, .text-link .icon, .circle .icon {
     transition: transform .34s var(--ease-out);
   }
   :is(.button, .project-link, .text-link):hover .arrow { transform: translate(2px,-2px); }
