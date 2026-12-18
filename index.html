@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eefc">
+  <meta name="theme-color" content="#e2dcfa">
   <title>Ganesh Nil | Computer Engineering &amp; Developer Portfolio</title>
   <meta name="description" content="Ganesh Nil is a second-year Computer Engineering student in Pune building web applications and Python tools, and learning cloud, DevOps and AI.">
   <meta name="author" content="Ganesh Nil">
@@ -20,6 +20,8 @@
   <meta name="twitter:description" content="Ganesh Nil is a second-year Computer Engineering student in Pune building web applications and Python tools, and learning cloud, DevOps and AI.">
   <meta name="twitter:image" content="https://ganeshnil.xyz/assets/galaxy-mobile-gallery-preview.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ganeshnil.xyz/#person", "name": "Ganesh Nil", "url": "https://ganeshnil.xyz/", "jobTitle": "Computer Engineering Student", "email": "ganeshneel278@gmail.com", "sameAs": ["https://github.com/GaneshNil", "https://www.linkedin.com/in/ganesh-nil-36a520290/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "PVG's COET&M, Pune"}, "knowsAbout": ["Python", "C++", "Web Development", "Data Structures and Algorithms", "Cloud Computing", "DevOps", "Generative AI"]}, {"@type": "WebSite", "@id": "https://ganeshnil.xyz/#website", "url": "https://ganeshnil.xyz/", "name": "Ganesh Nil Portfolio", "description": "Ganesh Nil is a second-year Computer Engineering student in Pune building web applications and Python tools, and learning cloud, DevOps and AI.", "publisher": {"@id": "https://ganeshnil.xyz/#person"}}]}</script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
@@ -27,150 +29,132 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page-backdrop" aria-hidden="true"></div>
   <div class="portfolio-shell">
-    <header class="glass sidebar">
-      <a class="brand" href="#home" aria-label="Ganesh Nil, home">
-        <span class="brand-mark" aria-hidden="true">GN</span><span><strong>Ganesh Nil</strong><small>Developer portfolio</small></span>
-      </a>
-      <nav class="navigation" aria-label="Main navigation">
-        <a href="#home" aria-current="location"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
-        <a href="#projects"><span class="nav-icon" aria-hidden="true">◫</span>Projects</a>
-        <a href="#about"><span class="nav-icon" aria-hidden="true">◎</span>About</a>
-        <a href="#skills"><span class="nav-icon" aria-hidden="true">&lt;/&gt;</span>Skills</a>
-        <a href="#education"><span class="nav-icon" aria-hidden="true">◇</span>Education</a>
-        <a href="#connect"><span class="nav-icon" aria-hidden="true">↗</span>Contact</a>
+    <header class="glass bar">
+      <a class="brand" href="#home"><img src="assets/mark.svg" width="38" height="38" alt="">Ganesh Nil</a>
+      <button class="toggle circle" type="button" aria-label="Navigation menu" aria-controls="links" aria-expanded="false" hidden><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <nav id="links" class="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
       </nav>
-      <div class="side-bottom">
-        <span class="location"><span class="location-dot"></span>Pune, India</span>
-        <a href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/ganesh-nil-36a520290/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
+      <a class="button primary" href="#connect">Contact <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </header>
     <main id="main" tabindex="-1">
-      <section id="home" class="hero-layout" aria-labelledby="hero-title">
-        <div class="glass hero">
-          <div class="hero-light" aria-hidden="true"></div>
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot"></span> Computer Engineering student</p>
-            <h1 id="hero-title">Hi, I’m<br><span>Ganesh Nil.</span></h1>
-            <p class="hero-description">I build practical web applications and Python tools, while developing my skills in cloud computing, DevOps, and AI.</p>
-            <div class="hero-actions"><a class="button primary" href="#projects">View projects <span aria-hidden="true">↘</span></a><a class="button secondary" href="mailto:ganeshneel278@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div>
+      <section id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="intro">Hi, I’m <span aria-hidden="true">👋</span></p>
+          <h1 id="hero-title">Ganesh Nil<span>.</span></h1>
+          <p class="identity">Computer Engineering Student</p>
+          <p class="hero-description">I build web applications and Python tools in Pune, India. I’m exploring cloud computing, DevOps and AI.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="circle" aria-label="GitHub" href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3.5c-4.7 1.4-4.7-2.4-6.5-3M15 22v-3.8c0-1.1-.4-1.9-1-2.4 3.4-.4 7-1.7 7-7a5.3 5.3 0 0 0-1.5-3.7c.2-.6.6-2.2-.2-4 0 0-1.2-.3-4.1 1.5a14 14 0 0 0-6.4 0C5.9.8 4.7 1.1 4.7 1.1c-.8 1.8-.4 3.4-.2 4A5.3 5.3 0 0 0 3 8.8c0 5.3 3.6 6.6 7 7-.6.5-1 1.3-1 2.4"/></svg></a>
+            <a class="circle" aria-label="LinkedIn" href="https://www.linkedin.com/in/ganesh-nil-36a520290/" target="_blank" rel="noopener noreferrer"><svg class="icon linkedin" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7M7 7h.01M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg></a>
+            <a class="circle" aria-label="Email Ganesh" href="mailto:ganeshneel278@gmail.com"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></a>
           </div>
-          <div class="hero-emblem" aria-hidden="true"><span class="emblem-core">GN</span><i></i><b></b></div>
         </div>
-        <aside class="hero-side">
-          <div class="glass study-card">
-            <p class="eyebrow">Currently studying</p>
-            <h2>B.Tech in<br>Computer Engineering</h2>
-            <p>PVG's COET&amp;M, Pune</p>
-            <div class="study-year"><span>Second year</span><span>2025–2029</span></div>
-          </div>
-          <div class="glass focus-card">
-            <p class="eyebrow">Learning focus</p>
-            <div class="focus-items"><span>☁ &nbsp; Cloud &amp; DevOps</span><span>⌘ &nbsp; AI / ML</span><span>&lt;/&gt; &nbsp; C++ &amp; DSA</span></div>
-          </div>
-        </aside>
+        <div class="art" aria-hidden="true">
+          <img src="assets/laptop.webp" srcset="assets/laptop-small.webp 680w, assets/laptop.webp 1152w" sizes="(max-width: 740px) min(76vw, 320px), min(40vw, 518px)" width="1152" height="854" alt="" fetchpriority="high">
+        </div>
       </section>
-      <section id="projects" class="content-section" aria-labelledby="projects-title">
-        <div class="section-heading"><div><h2 id="projects-title">Selected projects</h2><p>Web applications, a team hackathon project, creative frontend work and Python.</p></div><a class="text-link" href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title"><svg class="icon layers" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z M2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Featured projects</h2>
+          <a class="text-link" href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer">View GitHub <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
         <div class="projects-grid">
 
-      <article class="glass project-card" id="project-galaxy">
-        <div class="project-visual"><img src="assets/galaxy-mobile-gallery-preview.jpg" alt="Galaxy Mobile Gallery smartphone store interface" width="1024" height="576" decoding="async" loading="lazy"></div>
-        <div class="project-content">
-          <p class="category">Semi e-commerce website</p>
-          <h3>Galaxy Mobile Gallery</h3>
-          <p class="role">Web Developer · AI-assisted development</p>
-          <p class="project-description">A responsive Vivo smartphone store with product discovery, detailed specifications, search, comparison and an admin catalog.</p>
-          <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
-          <details class="case-study">
-            <summary>Project details</summary>
-            <div class="detail-content">
-              <h4>Contribution</h4>
-              <p>Developed product listing and detail pages, search, side-by-side product comparison and Supabase-backed product management. Worked on responsive layouts and SEO optimization.</p>
-              <h4>Project scope</h4>
-              <p>A semi e-commerce showcase focused on browsing and managing products, rather than online payments.</p>
-              <h4>Technologies used</h4>
-              <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL</li><li>REST APIs</li><li>Framer Motion</li><li>Vercel</li><li>Technical SEO</li><li>Git &amp; GitHub</li></ul>
+          <article class="glass project-card" id="project-galaxy">
+            <div class="project-visual"><img src="assets/galaxy-mobile-gallery-preview.webp" srcset="assets/galaxy-mobile-gallery-preview-small.webp 640w, assets/galaxy-mobile-gallery-preview.webp 1024w" sizes="(max-width: 740px) min(88vw, 540px), min(43vw, 547px)" alt="Galaxy Mobile Gallery smartphone store interface" width="1024" height="576" decoding="async" loading="lazy"></div>
+            <div class="project-content">
+              <p class="category">Smartphone catalog</p>
+              <h3>Galaxy Mobile Gallery</h3>
+              <p class="role">Web Developer · AI-assisted development</p>
+              <p class="project-description">A responsive Vivo smartphone store with product discovery, detailed specifications, search, comparison and an admin catalog.</p>
+              <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul>
+              <details class="case-study">
+                <summary>Project details<span class="sr-only"> for Galaxy Mobile Gallery</span></summary>
+                <div class="detail-content">
+                  <h4>Contribution</h4>
+                  <p>I built the listing and product pages, added side-by-side comparisons and connected the admin catalog to Supabase. I also worked on mobile layouts and search engine optimization.</p>
+                  <h4>Technologies used</h4>
+                  <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL</li><li>REST APIs</li><li>Framer Motion</li><li>Vercel</li><li>Technical SEO</li><li>Git &amp; GitHub</li></ul>
+                </div>
+              </details>
+              <div class="project-links"><a class="project-link" href="https://galaxymobilegallery.xyz/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> for Galaxy Mobile Gallery</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             </div>
-          </details>
-          <div class="project-links"><a class="project-link" href="https://galaxymobilegallery.xyz/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="glass project-card" id="project-agro">
-        <div class="project-visual"><img src="assets/agro-visions-preview.jpg" alt="AGRO VISIONS agricultural marketing dashboard" width="1024" height="576" decoding="async" loading="lazy"></div>
-        <div class="project-content">
-          <p class="category">Smart India Hackathon · Team project</p>
-          <h3>AGRO VISIONS</h3>
-          <p class="role">Team Member · Full-stack development</p>
-          <p class="project-description">An agricultural marketing platform connecting farmers, FPOs and buyers, with AI-assisted crop assessment and market intelligence.</p>
-          <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li></ul>
-          <details class="case-study">
-            <summary>Project details</summary>
-            <div class="detail-content">
-              <h4>Contribution</h4>
-              <p>Collaborated on a full-stack SIH group project featuring crop quality assessment, price prediction, farmer-buyer matching, FPO aggregation, offer negotiation and transaction tracking.</p>
-              <h4>Project scope</h4>
-              <p>A team-built hackathon project. Market prediction and AI-assisted assessment are presented as project features, not validated production performance claims.</p>
-              <h4>Technologies used</h4>
-              <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>Express.js</li><li>Supabase</li><li>PostgreSQL</li><li>Python</li><li>JavaScript market intelligence</li><li>ML</li><li>Government data APIs</li><li>Git &amp; GitHub</li></ul>
+          </article>
+          <article class="glass project-card" id="project-agro">
+            <div class="project-visual"><img src="assets/agro-visions-preview.webp" srcset="assets/agro-visions-preview-small.webp 640w, assets/agro-visions-preview.webp 1024w" sizes="(max-width: 740px) min(88vw, 540px), min(43vw, 547px)" alt="AGRO VISIONS agricultural marketing dashboard" width="1024" height="576" decoding="async" loading="lazy"></div>
+            <div class="project-content">
+              <p class="category">Smart India Hackathon</p>
+              <h3>AGRO VISIONS</h3>
+              <p class="role">Team Member · Full-stack development</p>
+              <p class="project-description">An agricultural marketing platform connecting farmers, FPOs and buyers, with AI-assisted crop assessment and market intelligence.</p>
+              <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li></ul>
+              <details class="case-study">
+                <summary>Project details<span class="sr-only"> for AGRO VISIONS</span></summary>
+                <div class="detail-content">
+                  <h4>Contribution</h4>
+                  <p>I worked with the Smart India Hackathon team on the frontend and backend. The platform combines price predictions and buyer matching with tools for farmer producer organizations to pool crops, negotiate offers and track transactions.</p>
+                  <h4>Technologies used</h4>
+                  <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>Express.js</li><li>Supabase</li><li>PostgreSQL</li><li>Python</li><li>JavaScript market intelligence</li><li>ML</li><li>Government data APIs</li><li>Git &amp; GitHub</li></ul>
+                </div>
+              </details>
+              <div class="project-links"><a class="project-link" href="https://agrovisions.vercel.app/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> for AGRO VISIONS</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="project-link" href="https://github.com/GaneshNil/SIH_26132" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> for AGRO VISIONS</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             </div>
-          </details>
-          <div class="project-links"><a class="project-link" href="https://agrovisions.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/GaneshNil/SIH_26132" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="glass project-card" id="project-vaishnavi">
-        <div class="project-visual"><img src="assets/vaishnavi-alankar-opt.webp" alt="Vaishnavi Alankar jewelry showcase website" width="1600" height="793" decoding="async" loading="lazy"></div>
-        <div class="project-content">
-          <p class="category">Luxury jewelry showcase</p>
-          <h3>Vaishnavi Alankar</h3>
-          <p class="role">Frontend Developer · AI-assisted development</p>
-          <p class="project-description">A responsive luxury jewelry website with interactive 3D visuals, cinematic animations and a refined product presentation.</p>
-          <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li></ul>
-          <details class="case-study">
-            <summary>Project details</summary>
-            <div class="detail-content">
-              <h4>Contribution</h4>
-              <p>Developed the frontend with Three.js and GSAP, used AI-assisted development to refine design and implementation, and deployed the website on Vercel.</p>
-              <h4>Project scope</h4>
-              <p>A showcase project that gave me practical experience with animations, responsiveness, hosting and frontend performance.</p>
-              <h4>Technologies used</h4>
-              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li><li>GSAP</li><li>Responsive design</li><li>Vercel</li><li>Git &amp; GitHub</li></ul>
+          </article>
+          <article class="glass project-card" id="project-vaishnavi">
+            <div class="project-visual"><img src="assets/vaishnavi-alankar-opt.webp" srcset="assets/vaishnavi-alankar-opt-small.webp 640w, assets/vaishnavi-alankar-opt.webp 1600w" sizes="(max-width: 740px) min(88vw, 540px), min(43vw, 547px)" alt="Vaishnavi Alankar jewelry showcase website" width="1600" height="793" decoding="async" loading="lazy"></div>
+            <div class="project-content">
+              <p class="category">Luxury jewelry showcase</p>
+              <h3>Vaishnavi Alankar</h3>
+              <p class="role">Frontend Developer · AI-assisted development</p>
+              <p class="project-description">A responsive luxury jewelry website with interactive 3D visuals, cinematic animations and a refined product presentation.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li></ul>
+              <details class="case-study">
+                <summary>Project details<span class="sr-only"> for Vaishnavi Alankar</span></summary>
+                <div class="detail-content">
+                  <h4>Contribution</h4>
+                  <p>I built the 3D scenes with Three.js and animated the interface with GSAP. I used AI tools to refine the design and debug the frontend, then deployed the site on Vercel.</p>
+                  <h4>Technologies used</h4>
+                  <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li><li>GSAP</li><li>Responsive design</li><li>Vercel</li><li>Git &amp; GitHub</li></ul>
+                </div>
+              </details>
+              <div class="project-links"><a class="project-link" href="https://vaishnavi-alankar.vercel.app/" target="_blank" rel="noopener noreferrer">Live website<span class="sr-only"> for Vaishnavi Alankar</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="project-link" href="https://github.com/GaneshNil/My-first-website-Vaishnavi-Alankar" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> for Vaishnavi Alankar</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             </div>
-          </details>
-          <div class="project-links"><a class="project-link" href="https://vaishnavi-alankar.vercel.app/" target="_blank" rel="noopener noreferrer">Live website <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/GaneshNil/My-first-website-Vaishnavi-Alankar" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
-      <article class="glass project-card" id="project-student-system">
-        <div class="project-visual"><img src="assets/student-record-management-preview.jpg" alt="Student record management Python application preview" width="1024" height="576" decoding="async" loading="lazy"></div>
-        <div class="project-content">
-          <p class="category">Excel-based Python CLI</p>
-          <h3>Student Record Management</h3>
-          <p class="role">Python Developer</p>
-          <p class="project-description">A command-line application for searching, viewing and updating student records in Excel workbooks by roll number.</p>
-          <ul class="tags"><li>Python</li><li>openpyxl</li><li>Excel file handling</li><li>CLI</li><li>Data management</li></ul>
-          <details class="case-study">
-            <summary>Project details</summary>
-            <div class="detail-content">
-              <h4>Contribution</h4>
-              <p>Built a Python CLI to accept user input, find student records by roll number, display data and update information using openpyxl.</p>
-              <h4>Project scope</h4>
-              <p>A local file-based tool for learning structured data handling, Python programming and record management.</p>
-              <h4>Technologies used</h4>
-              <ul class="tags"><li>Python</li><li>openpyxl</li><li>Excel file handling</li><li>CLI</li><li>Data management</li><li>Git &amp; GitHub</li></ul>
+          </article>
+          <article class="glass project-card" id="project-student-system">
+            <div class="project-visual"><img src="assets/student-record-management-preview.webp" srcset="assets/student-record-management-preview-small.webp 640w, assets/student-record-management-preview.webp 1024w" sizes="(max-width: 740px) min(88vw, 540px), min(43vw, 547px)" alt="Student record management Python application preview" width="1024" height="576" decoding="async" loading="lazy"></div>
+            <div class="project-content">
+              <p class="category">Excel-based Python CLI</p>
+              <h3>Student Record Management System Using Excel Files</h3>
+              <p class="role">Python Developer</p>
+              <p class="project-description">A command-line application for searching, viewing and updating student records in Excel workbooks by roll number.</p>
+              <ul class="tags"><li>Python</li><li>openpyxl</li><li>Excel file handling</li><li>CLI</li><li>Data management</li></ul>
+              <details class="case-study">
+                <summary>Project details<span class="sr-only"> for Student Record Management System Using Excel Files</span></summary>
+                <div class="detail-content">
+                  <h4>Contribution</h4>
+                  <p>I built the command-line interface and used openpyxl to find the matching row in an .xlsx file, display its contents and save edits to the workbook.</p>
+                  <h4>Technologies used</h4>
+                  <ul class="tags"><li>Python</li><li>openpyxl</li><li>Excel file handling</li><li>CLI</li><li>Data management</li><li>Git &amp; GitHub</li></ul>
+                </div>
+              </details>
+              <div class="project-links"><a class="project-link" href="https://github.com/GaneshNil/Student_Record_Management_System_Using_Excel_Files" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> for Student Record Management System Using Excel Files</span> <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
             </div>
-          </details>
-          <div class="project-links"><a class="project-link" href="https://github.com/GaneshNil/Student_Record_Management_System_Using_Excel_Files" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </article>
+          </article>
         </div>
       </section>
       <section class="content-section" id="about" aria-labelledby="about-title">
         <div class="section-heading"><h2 id="about-title">About me</h2></div>
         <div class="about-layout">
           <article class="glass text-card about-card">
-            <h3>Learning by building</h3>
-            <p>I'm a second-year Computer Engineering student at PVG's COET&amp;M. I enjoy programming, problem-solving and developing responsive applications. I work with C++ and Python while strengthening my data structures and algorithms skills.</p>
-            <p>I'm exploring cloud computing, DevOps, Linux and AI/ML, with an interest in automation and system design. Personal and team projects give me a chance to apply what I learn to real problems.</p>
+            <h3>Computer engineering in Pune</h3>
+            <p>I’m in my second year of Computer Engineering at PVG’s COET&amp;M in Pune. I like working on software that makes everyday tasks easier, from comparing phones to finding a student’s record in a spreadsheet.</p>
+            <p>I practice data structures and algorithms in C++. My interest in software engineering goes beyond the interface, especially how teams design systems, automate deployments and keep applications running.</p>
           </article>
           <article class="glass text-card">
             <h3>How I work</h3>
@@ -182,15 +166,21 @@
       </section>
       <section class="content-section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+        <h3 class="subheading">Used in projects</h3>
         <div class="skills-grid">
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span><h3>Programming</h3><p>Python, C++, HTML, CSS, JavaScript</p><p class="note">OOP and DSA fundamentals</p></article>
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">◫</span><h3>Web development</h3><p>React, Next.js, TypeScript, Tailwind CSS</p><p class="note">Used in portfolio projects</p></article>
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">⌗</span><h3>Backend &amp; data</h3><p>Supabase, PostgreSQL, REST APIs, Node.js, Express.js, openpyxl</p><p class="note">Project experience</p></article>
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">☁</span><h3>Cloud &amp; DevOps</h3><p>AWS (EC2, S3, VPC, IAM), Linux, Git, GitHub, Docker</p><p class="note">Docker basics; developing cloud and DevOps skills</p></article>
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">✳</span><h3>Creative frontend</h3><p>Three.js, GSAP, Framer Motion, responsive design, technical SEO</p><p class="note">Project experience</p></article>
-          <article class="glass text-card skill"><span class="skill-icon" aria-hidden="true">⌘</span><h3>AI &amp; automation</h3><p>Prompt engineering, generative AI, AI-assisted development</p><p class="note">Learning AI/ML and automation</p></article>
+          <article class="glass text-card skill"><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h4>Programming</h4><p>Python, JavaScript, HTML and CSS</p></article>
+          <article class="glass text-card skill"><svg class="icon web" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20M6 6.5h.1m3 0h.1"/></svg><h4>Web development</h4><p>React, Next.js, TypeScript, Vite and Tailwind CSS</p></article>
+          <article class="glass text-card skill"><svg class="icon data" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 0 0 16 0 8 3 0 0 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><h4>Backend &amp; data</h4><p>Node.js, Express, REST APIs, Supabase, PostgreSQL and openpyxl</p></article>
+          <article class="glass text-card skill"><svg class="icon git" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4v10m0 4a2 2 0 1 0 0-4 2 2 0 1 0 0 4m2-3q10 0 10-10m0 0a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/></svg><h4>Version control &amp; hosting</h4><p>Git, GitHub and Vercel</p></article>
+          <article class="glass text-card skill"><svg class="icon box" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><h4>Motion &amp; 3D</h4><p>Three.js, GSAP and Framer Motion</p></article>
+          <article class="glass text-card skill"><svg class="icon spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zm9-2v6m-3-3h6"/></svg><h4>AI tools</h4><p>Prompt engineering and AI-assisted development</p></article>
         </div>
-        <div id="exploring" class="glass exploration"><strong>Currently exploring</strong><span>Cloud computing · DevOps · Linux · AI/ML · System design</span></div>
+        <div id="exploring" class="glass text-card">
+          <h3>Currently learning</h3>
+          <p><strong>Computer science</strong> · C++, object-oriented programming, data structures, algorithms and system design</p>
+          <p><strong>Cloud &amp; DevOps</strong> · AWS (EC2, S3, VPC, IAM), Linux, Docker basics and automation</p>
+          <p><strong>AI &amp; machine learning</strong> · Generative AI and machine learning, with an interest in MLOps</p>
+        </div>
       </section>
       <section class="content-section" id="education" aria-labelledby="education-title">
         <div class="section-heading"><h2 id="education-title">Education &amp; certifications</h2></div>
@@ -198,29 +188,29 @@
           <article class="glass text-card">
             <h3>Education</h3>
             <ol class="timeline">
-              <li><time>Sep 2025 – Sep 2029</time><h4>B.Tech · Computer Engineering</h4><p>PVG's COET&amp;M, Pune</p></li>
-              <li><time>May 2025</time><h4>Senior Secondary (XII)</h4><p>Chh. Shivaji Junior College, Solapur</p></li>
-              <li><time>Jun 2022 – May 2023</time><h4>Secondary (X)</h4><p>Nutan Highschool, Borale · Mangalvedhe</p></li>
+              <li><span class="date">Sep 2025 – Sep 2029 (expected)</span><h4>B.Tech · Computer Engineering</h4><p>PVG's COET&amp;M, Pune</p></li>
+              <li><span class="date">May 2025</span><h4>Senior Secondary (XII)</h4><p>Chh. Shivaji Junior College, Solapur</p></li>
+              <li><span class="date">Jun 2022 – May 2023</span><h4>Secondary (X)</h4><p>Nutan Highschool, Borale · Mangalvedhe</p></li>
             </ol>
           </article>
           <article class="glass text-card">
             <h3>Certifications</h3>
             <ol class="timeline credentials">
-              <li><time>24 Oct 2026</time><h4>Unlox Edge Certification — Generative AI</h4><p>UNLOX · Job Bridge Program</p></li>
-              <li><time>Jun 2026</time><h4>Craft Precise Prompts for AI Models</h4><p>IBM SkillsBuild · Prompt engineering fundamentals</p></li>
-              <li><time>Feb 2026</time><h4>Entrepreneurship Bootcamp</h4><p>Wadhwani Foundation · Certificate of participation</p></li>
+              <li><span class="date">24 October 2026</span><h4>UNLOX Edge Certification in Generative AI</h4><p>UNLOX · Job Bridge Program</p></li>
+              <li><span class="date">12 June 2026</span><h4><a href="https://www.credly.com/go/oEozwYcP" target="_blank" rel="noopener noreferrer">Craft Precise Prompts for AI Models ↗</a></h4><p>IBM SkillsBuild · Prompt engineering fundamentals</p></li>
+              <li><span class="date">Feb 2026</span><h4>Entrepreneurship Bootcamp</h4><p>Wadhwani Foundation · Certificate of participation</p></li>
             </ol>
           </article>
         </div>
       </section>
       <section class="content-section" id="connect" aria-labelledby="contact-title">
         <div class="glass contact-card" id="social">
-          <div><p class="eyebrow">Contact</p><h2 id="contact-title">Let's build something.</h2><p>Reach out for software development opportunities, projects or collaboration.</p><a class="email-address" href="mailto:ganeshneel278@gmail.com">ganeshneel278@gmail.com</a></div>
+          <div><p class="eyebrow">Contact</p><h2 id="contact-title">Get in touch</h2><p>Have a software project in mind or an opportunity to share?</p><a class="email-address" href="mailto:ganeshneel278@gmail.com">ganeshneel278@gmail.com</a></div>
           <div class="contact-actions">
-            <a class="button primary" href="mailto:ganeshneel278@gmail.com">Send email <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="mailto:ganeshneel278@gmail.com">Send email <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <button type="button" class="button secondary" id="copy-email" hidden>Copy email</button>
-            <a class="button secondary" href="https://www.linkedin.com/in/ganesh-nil-36a520290/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/ganesh-nil-36a520290/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="button secondary" href="https://github.com/GaneshNil" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <p id="copy-status" role="status" aria-live="polite"></p>
           </div>
         </div>
